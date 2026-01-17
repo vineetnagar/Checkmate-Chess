@@ -1,0 +1,325 @@
+body {
+  user-select: none;
+  margin-top: 2vh;
+}
+
+.piece {
+  display: inline-block;
+  transition: transform 0.25s ease;
+}
+
+.piece-animating {
+  position: fixed;
+  pointer-events: none;
+  z-index: 1000;
+  transition: top 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+    left 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  will-change: top, left;
+}
+
+.piece-black {
+  color: #000000 !important;
+}
+
+.piece-white {
+  color: #ffffff !important;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.9);
+}
+
+@keyframes fluctuate {
+  0%,
+  100% {
+    opacity: 0.6;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.userMove-text.fluctuate,
+.compMoveText.fluctuate {
+  animation: fluctuate 1.2s ease-in-out infinite;
+}
+
+.userMove-text.hidden,
+.compMoveText.hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.userMove-text {
+  width: 100%;
+  text-align: left;
+  padding-left: 1rem;
+}
+
+.compMoveText {
+  position: absolute;
+  top: 0;
+  right: 0;
+  
+  width: 100%;
+  height: 100%;
+  
+  display: flex;
+  align-items: center;
+  justify-content: flex-end; 
+  
+  padding-right: 1rem;
+  
+  margin-top: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  opacity: 1;
+}
+
+#gameOverPopup:not(.hidden) .popup-container {
+  animation: popupEnter 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+@keyframes popupEnter {
+  0% {
+    transform: scale(0) rotate(-180deg);
+    opacity: 0;
+  }
+  50% {
+    transform: scale(1.1) rotate(10deg);
+    opacity: 0.8;
+  }
+  100% {
+    transform: scale(1) rotate(0deg);
+    opacity: 1;
+  }
+}
+
+@keyframes spin-slow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-spin-slow {
+  animation: spin-slow 3s linear infinite;
+}
+
+@keyframes pulse-glow {
+  0%,
+  100% {
+    text-shadow: 0 0 10px rgba(255, 255, 255, 0.8),
+      0 0 20px rgba(255, 215, 0, 0.6), 0 0 30px rgba(255, 215, 0, 0.4);
+    transform: scale(1);
+  }
+  50% {
+    text-shadow: 0 0 20px rgba(255, 255, 255, 1),
+      0 0 40px rgba(255, 215, 0, 0.8), 0 0 60px rgba(255, 215, 0, 0.6);
+    transform: scale(1.05);
+  }
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 2s ease-in-out infinite;
+}
+
+@keyframes slide-in {
+  0% {
+    opacity: 0;
+    transform: translateY(-30px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-slide-in {
+  animation: slide-in 0.8s ease-out 0.3s both;
+}
+
+@keyframes button-glow {
+  0%,
+  100% {
+    box-shadow: 0 0 15px rgba(251, 191, 36, 0.5),
+      0 0 30px rgba(251, 191, 36, 0.3);
+  }
+  50% {
+    box-shadow: 0 0 25px rgba(251, 191, 36, 0.8),
+      0 0 50px rgba(251, 191, 36, 0.6), 0 0 75px rgba(251, 191, 36, 0.4);
+  }
+}
+
+.animate-button-glow {
+  animation: button-glow 2s ease-in-out infinite;
+}
+
+.popup-button:hover {
+  animation: button-pulse 0.5s ease-in-out;
+}
+
+@keyframes button-pulse {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.05) rotate(2deg);
+  }
+  100% {
+    transform: scale(1.1) rotate(-2deg);
+  }
+}
+
+#gameOverPopup {
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.popup-container {
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5), 0 0 100px rgba(147, 51, 234, 0.3),
+    inset 0 0 50px rgba(255, 255, 255, 0.1);
+  transform: scale(0);
+  opacity: 0;
+}
+
+.popup-container::before {
+  content: "";
+  position: absolute;
+  top: -2px;
+  left: -2px;
+  right: -2px;
+  bottom: -2px;
+  background: linear-gradient(
+    45deg,
+    #fbbf24,
+    #f59e0b,
+    #d97706,
+    #fbbf24,
+    #f59e0b
+  );
+  border-radius: 3rem;
+  z-index: -1;
+  animation: border-glow 3s linear infinite;
+  background-size: 400% 400%;
+}
+
+@keyframes border-glow {
+  0% {
+    background-position: 0% 50%;
+    opacity: 0.8;
+  }
+  50% {
+    background-position: 100% 50%;
+    opacity: 1;
+  }
+  100% {
+    background-position: 0% 50%;
+    opacity: 0.8;
+  }
+}
+
+
+#box {
+  width: 80px;
+  height: 80px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.piece-size {
+  font-size: 3rem; 
+  line-height: 1;
+}
+
+@media (max-width: 640px) { 
+    .header-container {
+        padding-left: 10px;
+        padding-right: 10px;
+    }
+}
+
+@media (max-width: 600px) {
+  #box {
+    width: 60px;
+    height: 60px;
+  }
+  .piece-size {
+    font-size: 2.25rem; 
+  }
+}
+
+@media (max-width: 450px) {
+  #box {
+    width: 50px;
+    height: 50px;
+  }
+  .piece-size {
+    font-size: 2rem;
+  }
+}
+
+@media (max-width: 400px) {
+  #box {
+    width: 38px;
+    height: 38px;
+  }
+  .piece-size {
+    font-size: 1.5rem; 
+  }
+}
+
+@media (max-width: 300px) {
+  #box {
+    width: 30px;
+    height: 30px;
+  }
+  .piece-size {
+    font-size: 1.1rem; 
+  }
+  
+  .header-container .rounded-full {
+      width: 2.5rem;
+      height: 2.5rem;
+  }
+}
+
+@media (max-width: 250px) {
+  #box {
+    width: 25px;
+    height: 25px;
+  }
+  .piece-size {
+    font-size: 0.9rem; 
+  }
+  
+  .header-container {
+      flex-wrap: wrap;
+      justify-content: center;
+  }
+}
+
+
+
+@media (min-width: 601px) and (max-height: 800px) {
+  #box {
+    width: 70px;
+    height: 70px;
+  }
+  .piece-size {
+    font-size: 2.6rem; 
+  }
+}
+
+@media (min-width: 601px) and (max-height: 600px) {
+  #box {
+    width: 55px;
+    height: 55px;
+  }
+  .piece-size {
+    font-size: 2rem; 
+  }
+  .header-container {
+      margin-bottom: 0.5rem;
+  }
+}
